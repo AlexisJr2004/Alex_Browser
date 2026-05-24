@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Alex Browser | Navegador moderno para Windows</title>
+	<link rel="icon" type="image/x-icon" href="/img/logo.png">
+	<meta name="description" content="Alex Browser es un navegador moderno para Windows con diseño elegante, herramientas integradas, navegación privada, clima, notas y una experiencia rápida y personalizable.">
+	<meta name="keywords" content="Alex Browser, navegador para Windows, navegador moderno, navegador rápido, navegador elegante, navegador con notas, navegador con clima, navegador privado, navegador con capturas">
+	<meta name="robots" content="index, follow">
+	<meta name="theme-color" content="#081225">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Alex Browser | Navegador moderno para Windows">
+	<meta property="og:description" content="Descarga Alex Browser, un navegador moderno para Windows con diseño elegante, notas, clima, capturas y navegación privada.">
+	<meta property="og:image" content="img/og-alex-browser.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Alex Browser | Navegador moderno para Windows">
+	<meta name="twitter:description" content="Un navegador para Windows rápido, elegante y con herramientas integradas como notas, clima, capturas y navegación privada.">
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareApplication",
+		"name": "Alex Browser",
+		"applicationCategory": "BrowserApplication",
+		"operatingSystem": "Windows 10, Windows 11",
+		"description": "Navegador moderno para Windows con diseño elegante, herramientas integradas, navegación privada, clima, notas y experiencia rápida.",
+		"offers": {
+			"@type": "Offer",
+			"price": "0",
+			"priceCurrency": "USD"
+		}
+	}
+	</script>
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					fontFamily: {
+						sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+					},
+					boxShadow: {
+						glow: '0 0 0 1px rgba(56,189,248,.15), 0 20px 60px rgba(15,23,42,.35)',
+					},
+					keyframes: {
+						floaty: {
+							'0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+							'50%': { transform: 'translate3d(0, -14px, 0)' },
+						},
+						drift: {
+							'0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+							'25%': { transform: 'translate3d(8px, -10px, 0) scale(1.03)' },
+							'50%': { transform: 'translate3d(-10px, 6px, 0) scale(0.98)' },
+							'75%': { transform: 'translate3d(6px, 10px, 0) scale(1.02)' },
+						},
+						sheen: {
+							'0%': { backgroundPosition: '-120% 0' },
+							'100%': { backgroundPosition: '220% 0' },
+						},
+						fadeUp: {
+							'0%': { opacity: '0', transform: 'translateY(22px)' },
+							'100%': { opacity: '1', transform: 'translateY(0)' },
+						},
+						softScale: {
+							'0%': { opacity: '0', transform: 'scale(.96) translateY(18px)' },
+							'100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+						},
+					},
+					animation: {
+						floaty: 'floaty 6s ease-in-out infinite',
+						drift: 'drift 14s ease-in-out infinite',
+						sheen: 'sheen 3.8s linear infinite',
+						fadeUp: 'fadeUp .9s ease both',
+						softScale: 'softScale .8s cubic-bezier(.2,.8,.2,1) both',
+					}
+				}
+			}
+		}
+	</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root { color-scheme: dark; }
+		html { scroll-behavior: smooth; }
+		body {
+			background:
+				radial-gradient(circle at top left, rgba(14,165,233,.28), transparent 26%),
+				radial-gradient(circle at 85% 10%, rgba(168,85,247,.22), transparent 28%),
+				radial-gradient(circle at 50% 90%, rgba(34,197,94,.12), transparent 28%),
+				linear-gradient(180deg, #020617 0%, #081225 42%, #0f172a 100%);
+			position: relative;
+		}
+		body::before {
+			content: '';
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			background:
+				radial-gradient(circle at 20% 20%, rgba(59,130,246,.15), transparent 18%),
+				radial-gradient(circle at 80% 30%, rgba(168,85,247,.12), transparent 22%),
+				radial-gradient(circle at 55% 78%, rgba(16,185,129,.08), transparent 18%);
+			filter: blur(8px);
+			opacity: .95;
+			animation: drift 18s ease-in-out infinite;
+		}
+		.glass {
+			background: rgba(15, 23, 42, .58);
+			backdrop-filter: blur(26px) saturate(180%);
+			-webkit-backdrop-filter: blur(26px) saturate(180%);
+			border: 1px solid rgba(148, 163, 184, .18);
+		}
+		.glass::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,.06) 48%, transparent 64%);
+			background-size: 220% 100%;
+			pointer-events: none;
+			opacity: .65;
+			animation: sheen 5s linear infinite;
+		}
+		.glass { position: relative; overflow: hidden; }
+		.grid-fade {
+			background-image:
+				linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+			background-size: 32px 32px;
+			mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 92%);
+		}
+		.hero-orb {
+			filter: blur(18px);
+		}
+		.reveal {
+			opacity: 0;
+			transform: translateY(24px) scale(.985);
+			transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1), filter .8s cubic-bezier(.2,.8,.2,1);
+			filter: blur(6px);
+		}
+		.reveal.in-view {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+			filter: blur(0);
+		}
+		.hover-lift {
+			transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+		}
+		.hover-lift:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 18px 50px rgba(2,6,23,.34);
+			border-color: rgba(125,211,252,.25);
+		}
+		.pulse-dot {
+			box-shadow: 0 0 0 0 rgba(52,211,153,.35);
+			animation: pulseDot 2.4s infinite;
+		}
+		@keyframes pulseDot {
+			0% { box-shadow: 0 0 0 0 rgba(52,211,153,.35); }
+			70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); }
+			100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+		}
+		.marquee {
+			mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);
+		}
+	</style>
+</head>
+<body class="font-sans text-slate-100 antialiased overflow-x-hidden">
+	<div class="fixed inset-0 pointer-events-none grid-fade opacity-70"></div>
+
+	<header class="sticky top-0 z-50">
+		<nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
+			<div class="glass rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between shadow-glow hover-lift">
+				<div class="flex items-center gap-3">
+					<div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-violet-500 flex items-center justify-center shadow-lg shadow-sky-500/30">
+						<span class="text-white font-black text-lg">A</span>
+					</div>
+					<div>
+						<div class="font-bold leading-none">Alex Browser</div>
+						<div class="text-xs text-slate-400">Navegación moderna para Windows</div>
+					</div>
+				</div>
+				<div class="hidden md:flex items-center gap-2 text-sm text-slate-300">
+					<a href="#features" class="px-3 py-2 rounded-lg hover:bg-white/5 transition-colors">Funciones</a>
+					<a href="#download" class="px-3 py-2 rounded-lg hover:bg-white/5 transition-colors">Descarga</a>
+					<a href="#faq" class="px-3 py-2 rounded-lg hover:bg-white/5 transition-colors">Preguntas sobre el navegador</a>
+				</div>
+				<a id="navDownload" href="dist-v133/Alex%20Browser%20Setup%201.2.3.exe" download class="inline-flex items-center gap-2 rounded-xl bg-white text-slate-950 px-4 py-2.5 font-semibold hover:bg-slate-100 transition-colors">
+					Descargar
+					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/></svg>
+				</a>
+			</div>
+		</nav>
+	</header>
+
+	<main class="relative">
+		<section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 pb-24 lg:pt-16 lg:pb-28">
+			<div class="grid lg:grid-cols-2 gap-12 items-center">
+				<div class="animate-fadeUp reveal" data-reveal>
+					<div class="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-semibold text-cyan-200 mb-6">
+						<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_0_8px_rgba(34,197,94,.12)]"></span>
+						Navegador para Windows con diseño premium
+					</div>
+					<h1 class="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight leading-[0.96] max-w-xl">
+						Navega <span class="bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400 bg-clip-text text-transparent">más rápido</span> con Alex Browser.
+						<br>Un navegador moderno, limpio y elegante para Windows.
+					</h1>
+					<p class="mt-6 text-base sm:text-lg text-slate-300 leading-8 max-w-xl">
+						Alex Browser combina velocidad, diseño moderno y una experiencia cuidada para trabajar, leer y explorar la web sin ruido.
+						Es un navegador para Windows con notas, clima, capturas, favoritos y navegación privada.
+					</p>
+
+					<div class="mt-8 flex flex-col sm:flex-row gap-3">
+						<a id="ctaDownload" href="dist-v133/Alex%20Browser%20Setup%201.2.3.exe" download class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 px-6 py-4 font-bold text-slate-950 shadow-lg shadow-sky-500/30 hover:scale-[1.02] transition-transform">
+							Descargar Alex Browser
+							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+						</a>
+						<a href="#features" class="inline-flex items-center justify-center gap-2 rounded-2xl glass px-6 py-4 font-semibold text-slate-100 hover:bg-white/10 transition-colors">
+							Ver funciones
+							<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+						</a>
+					</div>
+
+					<div class="mt-10 grid grid-cols-3 gap-3 max-w-xl">
+						<div class="glass rounded-2xl p-4">
+							<div class="text-2xl font-extrabold" data-counter="25">0</div>
+							<div class="text-xs text-slate-400 mt-1">Funciones integradas</div>
+						</div>
+						<div class="glass rounded-2xl p-4">
+							<div class="text-2xl font-extrabold" data-counter="3">0</div>
+							<div class="text-xs text-slate-400 mt-1">Modos de navegación</div>
+						</div>
+						<div class="glass rounded-2xl p-4">
+							<div class="text-2xl font-extrabold" data-counter="1">0</div>
+							<div class="text-xs text-slate-400 mt-1">Instalador listo</div>
+						</div>
+					</div>
+
+					<div class="mt-8 flex flex-wrap gap-2 text-xs text-slate-300 marquee">
+						<span class="px-3 py-1.5 rounded-full glass">Pestañas verticales</span>
+						<span class="px-3 py-1.5 rounded-full glass">Notas laterales</span>
+						<span class="px-3 py-1.5 rounded-full glass">Captura de pantalla</span>
+						<span class="px-3 py-1.5 rounded-full glass">Favoritos y historial</span>
+					</div>
+				</div>
+
+				<div class="relative animate-fadeUp reveal" style="animation-delay:.15s" data-reveal>
+					<div class="absolute -inset-8 rounded-[3rem] bg-cyan-500/20 hero-orb animate-floaty"></div>
+					<div class="absolute -top-5 -right-6 w-24 h-24 rounded-full bg-violet-500/20 hero-orb animate-drift"></div>
+					<div class="absolute -bottom-6 -left-8 w-28 h-28 rounded-full bg-emerald-400/10 hero-orb animate-drift" style="animation-delay:-4s"></div>
+					<div class="relative glass rounded-[2rem] p-4 sm:p-5 shadow-glow border border-white/10">
+						<div class="rounded-[1.5rem] overflow-hidden border border-white/10 bg-slate-950/70">
+							<div class="bg-slate-900/90 px-4 py-3 flex items-center gap-2 border-b border-white/10">
+								<div class="flex gap-1.5">
+									<span class="w-3 h-3 rounded-full bg-red-400"></span>
+									<span class="w-3 h-3 rounded-full bg-amber-400"></span>
+									<span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+								</div>
+								<div class="mx-4 flex-1 rounded-full bg-white/5 px-3 py-1 text-xs text-slate-400 truncate">
+									alex-browser.local / inicio
+								</div>
+							</div>
+							<div class="p-4 sm:p-6 space-y-4">
+								<div class="flex items-center gap-3">
+									<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+										<span class="font-black text-slate-950">A</span>
+									</div>
+									<div>
+										<div class="font-bold text-lg">Alex Browser</div>
+										<div class="text-sm text-slate-400">Diseño limpio, controles rápidos y herramientas útiles.</div>
+									</div>
+								</div>
+
+								<div class="grid sm:grid-cols-2 gap-3">
+									<div class="rounded-2xl bg-white/5 p-4 border border-white/10">
+										<div class="text-xs text-slate-400 uppercase tracking-wider mb-2">Acceso rápido</div>
+										<div class="text-sm font-semibold">Favoritos, historial, descargas y notas</div>
+									</div>
+									<div class="rounded-2xl bg-white/5 p-4 border border-white/10">
+										<div class="text-xs text-slate-400 uppercase tracking-wider mb-2">Protección</div>
+										<div class="text-sm font-semibold">Navegación privada, permisos y bloqueador</div>
+									</div>
+								</div>
+
+								<div class="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-white/10 p-4">
+									<div class="flex items-center justify-between mb-3">
+										<span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Vista previa</span>
+										<span class="text-xs text-emerald-400 font-semibold">Listo para instalar</span>
+									</div>
+									<div class="grid grid-cols-2 gap-3 text-sm">
+										<div class="rounded-2xl bg-white/5 p-3">
+											<div class="text-slate-400 text-xs mb-1">Modo lectura</div>
+											<div class="font-semibold">Enfoque sin distracciones</div>
+										</div>
+										<div class="rounded-2xl bg-white/5 p-3">
+											<div class="text-slate-400 text-xs mb-1">Captura</div>
+											<div class="font-semibold">Recorte y descarga</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="features" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-24 reveal" data-reveal>
+			<div class="mb-10 max-w-3xl">
+				<div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 mb-4">
+					Características destacadas
+				</div>
+					<h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">Diseñado como un navegador moderno para Windows, pensado para navegar mejor y trabajar más cómodo</h2>
+					<p class="mt-4 text-slate-300 leading-7">Alex Browser reúne las herramientas que más usas en una interfaz limpia: navegación privada, clima, descargas, favoritos, notas, captura de pantalla y una experiencia visual cuidada para usuarios de Windows.</p>
+			</div>
+
+			<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+				<div class="glass rounded-3xl p-6 hover-lift reveal" data-reveal>
+					<div class="w-12 h-12 rounded-2xl bg-cyan-400/15 flex items-center justify-center text-cyan-300 mb-4">
+						<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+					</div>
+					<h3 class="font-bold text-lg">Acceso rápido profesional</h3>
+					<p class="mt-2 text-sm text-slate-300 leading-7">Favoritos, historial, descargas, modo lectura, capturas y QR en un menú de acceso rápido.</p>
+				</div>
+				<div class="glass rounded-3xl p-6 hover-lift reveal" data-reveal>
+					<div class="w-12 h-12 rounded-2xl bg-violet-400/15 flex items-center justify-center text-violet-300 mb-4">
+						<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+					</div>
+					<h3 class="font-bold text-lg">Navegación privada</h3>
+					<p class="mt-2 text-sm text-slate-300 leading-7">La ventana de incógnito mantiene una estética oscura y sesión separada para navegar con más control.</p>
+				</div>
+				<div class="glass rounded-3xl p-6 hover-lift reveal" data-reveal>
+					<div class="w-12 h-12 rounded-2xl bg-emerald-400/15 flex items-center justify-center text-emerald-300 mb-4">
+						<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+					</div>
+					<h3 class="font-bold text-lg">Permisos y clima</h3>
+					<p class="mt-2 text-sm text-slate-300 leading-7">Control de ubicación para el widget del clima, con respaldo automático si la geolocalización falla.</p>
+				</div>
+				<div class="glass rounded-3xl p-6 hover-lift reveal" data-reveal>
+					<div class="w-12 h-12 rounded-2xl bg-sky-400/15 flex items-center justify-center text-sky-300 mb-4">
+						<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+					</div>
+					<h3 class="font-bold text-lg">Captura de página</h3>
+					<p class="mt-2 text-sm text-slate-300 leading-7">Selecciona una región, copia la captura o descárgala directamente con una interfaz limpia.</p>
+				</div>
+				<div class="glass rounded-3xl p-6 hover-lift reveal" data-reveal>
+					<div class="w-12 h-12 rounded-2xl bg-amber-400/15 flex items-center justify-center text-amber-300 mb-4">
+						<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.4 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2v-7.4"/></svg>
+					</div>
+					<h3 class="font-bold text-lg">Notas enriquecidas</h3>
+					<p class="mt-2 text-sm text-slate-300 leading-7">Guarda ideas dentro del navegador con formato, listas, viñetas y acceso lateral inmediato.</p>
+				</div>
+				<div class="glass rounded-3xl p-6 hover-lift reveal" data-reveal>
+					<div class="w-12 h-12 rounded-2xl bg-fuchsia-400/15 flex items-center justify-center text-fuchsia-300 mb-4">
+						<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+					</div>
+					<h3 class="font-bold text-lg">Modo lectura</h3>
+					<p class="mt-2 text-sm text-slate-300 leading-7">Convierte páginas largas en una experiencia más clara, con menos distracciones y mejor enfoque.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-24 reveal" data-reveal>
+			<div class="grid lg:grid-cols-2 gap-4">
+				<div class="glass rounded-3xl p-6 sm:p-7 hover-lift">
+					<div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-300 mb-4">Detalles técnicos</div>
+					<h3 class="text-xl font-bold">Qué incluye Alex Browser</h3>
+					<ul class="mt-4 space-y-3 text-sm text-slate-300 leading-7">
+						<li class="flex gap-3"><span class="mt-2 h-2 w-2 rounded-full bg-cyan-400 shrink-0"></span>Barra lateral de pestañas y modo vista dividida.</li>
+						<li class="flex gap-3"><span class="mt-2 h-2 w-2 rounded-full bg-cyan-400 shrink-0"></span>Panel de configuración con permisos, atajos y personalización.</li>
+						<li class="flex gap-3"><span class="mt-2 h-2 w-2 rounded-full bg-cyan-400 shrink-0"></span>Clima integrado con respaldo automático por Visual Crossing.</li>
+						<li class="flex gap-3"><span class="mt-2 h-2 w-2 rounded-full bg-cyan-400 shrink-0"></span>Descargas, historial, favoritos y captura de pantalla.</li>
+					</ul>
+				</div>
+				<div class="glass rounded-3xl p-6 sm:p-7 hover-lift">
+					<div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-300 mb-4">Requisitos</div>
+					<h3 class="text-xl font-bold">Compatible con equipos Windows</h3>
+					<div class="mt-4 grid sm:grid-cols-2 gap-3 text-sm text-slate-300">
+						<div class="rounded-2xl bg-white/5 p-4 border border-white/10"><span class="font-semibold text-white block mb-1">Sistema</span>Windows 10 u 11</div>
+						<div class="rounded-2xl bg-white/5 p-4 border border-white/10"><span class="font-semibold text-white block mb-1">Instalación</span>NSIS estándar</div>
+						<div class="rounded-2xl bg-white/5 p-4 border border-white/10"><span class="font-semibold text-white block mb-1">Red</span>Conexión a internet para clima y descargas web</div>
+						<div class="rounded-2xl bg-white/5 p-4 border border-white/10"><span class="font-semibold text-white block mb-1">Uso</span>Diseñado para uso diario y navegación rápida</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="download" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-24 reveal" data-reveal>
+			<div class="glass rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-glow hover-lift">
+				<div class="grid lg:grid-cols-[1.2fr_.8fr] gap-8 items-center">
+					<div>
+						<div class="inline-flex items-center gap-2 rounded-full bg-emerald-400/10 text-emerald-300 px-3 py-1 text-xs font-semibold mb-4">
+							Instalador disponible
+						</div>
+						<h2 class="text-2xl sm:text-4xl font-black tracking-tight">Descarga Alex Browser y pruébalo ahora</h2>
+						<p class="mt-4 text-slate-300 leading-7 max-w-2xl">Haz clic en el botón y descarga el instalador de Windows. El enlace apunta al ejecutable más reciente del proyecto; si generas uno nuevo, solo actualiza la ruta.</p>
+						<div class="mt-6 flex flex-col sm:flex-row gap-3">
+							<a id="downloadBtnFooter" href="dist-v133/Alex%20Browser%20Setup%201.2.3.exe" download class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white text-slate-950 px-6 py-4 font-bold hover:bg-slate-100 transition-colors">
+								Descargar instalador
+								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+							</a>
+							<button id="copyLinkBtn" class="inline-flex items-center justify-center gap-2 rounded-2xl glass px-6 py-4 font-semibold hover:bg-white/10 transition-colors">
+								Copiar enlace
+								<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+							</button>
+						</div>
+					</div>
+					<div class="grid gap-4">
+						<div class="rounded-3xl bg-slate-950/60 border border-white/10 p-5">
+							<div class="text-xs uppercase tracking-wider text-slate-400">Versión</div>
+							<div id="buildVersion" class="mt-2 text-2xl font-black">1.2.3</div>
+						</div>
+						<div class="rounded-3xl bg-slate-950/60 border border-white/10 p-5">
+							<div class="text-xs uppercase tracking-wider text-slate-400">Sistema</div>
+							<div class="mt-2 text-lg font-semibold">Windows 10 / 11</div>
+						</div>
+						<div class="rounded-3xl bg-slate-950/60 border border-white/10 p-5">
+							<div class="text-xs uppercase tracking-wider text-slate-400">Tamaño</div>
+							<div class="mt-2 text-lg font-semibold">Instalador NSIS</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+			<section id="faq" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-24 reveal" data-reveal>
+				<div class="mb-10 max-w-3xl">
+					<div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 mb-4">
+						Preguntas sobre Alex Browser
+					</div>
+					<h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">Preguntas frecuentes sobre un navegador moderno para Windows</h2>
+					<p class="mt-4 text-slate-300 leading-7">Una sección breve y directa para entender cómo se usa el navegador, qué incluye y por qué su experiencia es distinta.</p>
+				</div>
+				<div class="grid md:grid-cols-2 gap-4">
+					<div class="glass rounded-3xl p-6 hover-lift">
+						<h3 class="font-bold text-lg">¿Para quién está pensado Alex Browser?</h3>
+						<p class="mt-2 text-sm text-slate-300 leading-7">Para quien quiere un navegador para Windows limpio, rápido y con herramientas útiles integradas sin instalar extensiones para todo.</p>
+					</div>
+					<div class="glass rounded-3xl p-6 hover-lift">
+						<h3 class="font-bold text-lg">¿Conserva las pestañas y el trabajo abierto?</h3>
+						<p class="mt-2 text-sm text-slate-300 leading-7">Sí. La experiencia está pensada para no romper tu sesión al cambiar entre pestañas y para mantener el estado de forma suave.</p>
+					</div>
+					<div class="glass rounded-3xl p-6 hover-lift">
+						<h3 class="font-bold text-lg">¿Qué herramientas trae además de navegar?</h3>
+						<p class="mt-2 text-sm text-slate-300 leading-7">Incluye notas, capturas, favoritos, historial, descargas, clima y paneles rápidos para que todo esté a mano.</p>
+					</div>
+					<div class="glass rounded-3xl p-6 hover-lift">
+						<h3 class="font-bold text-lg">¿La privacidad forma parte del diseño?</h3>
+						<p class="mt-2 text-sm text-slate-300 leading-7">Sí. Hay navegación privada, permisos controlados y una interfaz hecha para reducir ruido y distracciones.</p>
+					</div>
+				</div>
+			</section>
+
+			<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"name": "¿Para quién está pensado Alex Browser?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Para quien quiere un navegador para Windows limpio, rápido y con herramientas útiles integradas sin instalar extensiones para todo."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "¿Conserva las pestañas y el trabajo abierto?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Sí. La experiencia está pensada para no romper tu sesión al cambiar entre pestañas y para mantener el estado de forma suave."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "¿Qué herramientas trae además de navegar?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Incluye notas, capturas, favoritos, historial, descargas, clima y paneles rápidos para que todo esté a mano."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "¿La privacidad forma parte del diseño?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Sí. Hay navegación privada, permisos controlados y una interfaz hecha para reducir ruido y distracciones."
+						}
+					}
+				]
+			}
+			</script>
+	</main>
+
+	<footer class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 text-sm text-slate-400">
+		<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-white/10 pt-6">
+			<div>© <span id="year"></span> Alex Browser</div>
+			<div>Diseño oficial promocional y descarga directa</div>
+		</div>
+	</footer>
+
+	<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden rounded-full glass px-4 py-2 text-sm font-semibold shadow-glow"></div>
+
+	<script>
+		const downloadHref = 'dist-v133/Alex%20Browser%20Setup%201.2.3.exe';
+		const toast = document.getElementById('toast');
+
+		document.getElementById('year').textContent = new Date().getFullYear();
+
+		function showToast(message) {
+			toast.textContent = message;
+			toast.classList.remove('hidden');
+			toast.style.opacity = '1';
+			toast.style.transform = 'translateX(-50%) translateY(0)';
+			clearTimeout(showToast._t);
+			showToast._t = setTimeout(() => {
+				toast.style.opacity = '0';
+				toast.style.transform = 'translateX(-50%) translateY(6px)';
+				setTimeout(() => toast.classList.add('hidden'), 180);
+			}, 2200);
+		}
+
+		document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+			const link = new URL(downloadHref, location.href).href;
+			try {
+				await navigator.clipboard.writeText(link);
+				showToast('Enlace copiado');
+			} catch {
+				showToast('No se pudo copiar');
+			}
+		});
+
+		const counters = document.querySelectorAll('[data-counter]');
+		const revealTargets = document.querySelectorAll('[data-reveal]');
+		const animateCounter = (el) => {
+			const end = parseInt(el.dataset.counter, 10) || 0;
+			let current = 0;
+			const step = Math.max(1, Math.ceil(end / 28));
+			const tick = () => {
+				current += step;
+				if (current >= end) {
+					el.textContent = end;
+					return;
+				}
+				el.textContent = current;
+				requestAnimationFrame(tick);
+			};
+			tick();
+		};
+
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					animateCounter(entry.target);
+					observer.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.6 });
+
+		counters.forEach((el) => observer.observe(el));
+
+		const revealObserver = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('in-view');
+					revealObserver.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+		revealTargets.forEach((el) => revealObserver.observe(el));
+
+		window.addEventListener('mousemove', (e) => {
+			const x = (e.clientX / window.innerWidth - 0.5) * 10;
+			const y = (e.clientY / window.innerHeight - 0.5) * 10;
+			document.documentElement.style.setProperty('--mx', x.toFixed(2) + 'px');
+			document.documentElement.style.setProperty('--my', y.toFixed(2) + 'px');
+			document.querySelectorAll('.hero-orb').forEach((orb, i) => {
+				orb.style.transform = `translate3d(${x * (i + 1) * 0.28}px, ${y * (i + 1) * 0.28}px, 0)`;
+			});
+		}, { passive: true });
+
+		document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+			anchor.addEventListener('click', (e) => {
+				const target = document.querySelector(anchor.getAttribute('href'));
+				if (!target) return;
+				e.preventDefault();
+				target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			});
+		});
+
+		// Si la página se mueve junto con el proyecto, actualiza automáticamente el texto del enlace visible.
+		document.getElementById('navDownload').href = downloadHref;
+		document.getElementById('ctaDownload').href = downloadHref;
+		document.getElementById('downloadBtnFooter').href = downloadHref;
+	</script>
+</body>
+</html>
